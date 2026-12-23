@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install the packages the README names
+        run: pacman -Syu --noconfirm --needed git jq systemd python-bleak python-cryptography python-pillow
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tests
+        run: /usr/bin/python3 -W error::ResourceWarning -m unittest discover -s tests -t . -v
+
+      - name: Units and the launcher
+        run: |
+          export HOME=/root
+          bin/govee-climate status
+          bin/govee-climate setup || true   # no user session here; the files are what matters
+          systemd-analyze verify --user ~/.config/systemd/user/govee-climate.service ~/.config/systemd/user/govee-climate.timer
+          systemd-analyze calendar '*:0/15'
+          bin/govee-climate sync 2>&1 | tee out.txt || true
+          grep -q 'Bluetooth is not available' out.txt
+          rm out.txt
+          test -z "$(git -c safe.directory='*' status --porcelain)"   # running must not dirty the plugin folder

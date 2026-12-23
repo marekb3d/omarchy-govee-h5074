@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "marekb3d.govee-climate",
+  "name": "Govee Climate",
+  "version": "0.1.0",
+  "author": "marekb3d",
+  "license": "MIT",
+  "description": "Temperature and humidity from a Govee H5074 in the bar, with charts, emailed reports and safe-range alerts.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Govee Climate",
+    "description": "Temperature and humidity from a Govee H5074.",
+    "category": "Home",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
