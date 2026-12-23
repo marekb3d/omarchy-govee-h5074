@@ -25,7 +25,8 @@ jobs:
 
       - name: Units and the launcher
         run: |
-          export HOME=/root
+          export HOME=/root XDG_RUNTIME_DIR=/tmp/runtime
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
           bin/govee-climate status
           bin/govee-climate setup || true   # no user session here; the files are what matters
           systemd-analyze verify --user ~/.config/systemd/user/govee-climate.service ~/.config/systemd/user/govee-climate.timer
