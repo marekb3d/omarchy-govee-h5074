@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "marekb3d.govee-climate",
   "name": "Govee Climate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "marekb3d",
   "license": "MIT",
   "description": "Temperature and humidity from a Govee H5074 in the bar, with charts, emailed reports and safe-range alerts.",
