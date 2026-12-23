@@ -41,4 +41,5 @@ jobs:
           unset XDG_CONFIG_HOME XDG_STATE_HOME
           export XDG_RUNTIME_DIR=/tmp/runtime
           git clone --quiet --depth 1 https://github.com/omacom/omarchy.git /tmp/omarchy
+          setcap -r /usr/bin/sway   # the container may not grant its real-time priority
           tests/first_run.sh /tmp/omarchy
