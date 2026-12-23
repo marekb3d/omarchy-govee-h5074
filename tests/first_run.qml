@@ -10,7 +10,7 @@ ShellRoot {
   Loader {
     id: loader
     source: "file://" + Quickshell.env("PLUGIN") + "/Panel.qml"
-    onStatusChanged: if (status === Loader.Error) { console.log("RESULT load-error"); Qt.quit() }
+    onStatusChanged: if (status === Loader.Error) console.log("RESULT load-error")
   }
   Timer {
     interval: 1500
@@ -24,9 +24,6 @@ ShellRoot {
   Timer {
     interval: 12000
     running: true
-    onTriggered: {
-      console.log("RESULT ready=" + loader.item.ready + " busy=[" + loader.item.busy + "]")
-      Qt.quit()
-    }
+    onTriggered: console.log("RESULT ready=" + loader.item.ready + " busy=[" + loader.item.busy + "]")
   }
 }
