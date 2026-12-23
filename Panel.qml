@@ -69,7 +69,18 @@ Panel {
   }
 
   Component.onCompleted: load(file.text)
+
+  // A file cannot be watched before its folder exists, and the folder appears
+  // only once setup has run, here or in a terminal. Look again until then.
+  Timer {
+    interval: 3000
+    repeat: true
+    running: !root.ready
+    onTriggered: file.reread()
+  }
+
   onOpenedChanged: {
+    if (opened) file.reread()
     now = Date.now() / 1000
     if (!opened) { message = ""; failed = false }
   }
@@ -140,6 +151,7 @@ Panel {
     stdout: Tail {}
     stderr: Tail { id: errors }
     onExited: function(code) {
+      file.reread()
       root.finish(code, errors.text, job.done)
       root.busy = ""
       Qt.callLater(root.pump)
@@ -151,7 +163,10 @@ Panel {
     command: [root.cli, "sync"]
     stdout: Tail {}
     stderr: Tail { id: syncErrors }
-    onExited: function(code) { root.finish(code, syncErrors.text, "") }
+    onExited: function(code) {
+      file.reread()
+      root.finish(code, syncErrors.text, "")
+    }
   }
 
   KeyboardPanel {
