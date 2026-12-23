@@ -14,7 +14,7 @@ jobs:
     container: archlinux:latest
     steps:
       - name: Install the packages the README names
-        run: pacman -Syu --noconfirm --needed git jq systemd python-bleak python-cryptography python-pillow
+        run: pacman -Syu --noconfirm --needed git jq systemd python-bleak python-cryptography python-pillow quickshell
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -35,3 +35,10 @@ jobs:
           grep -q 'Bluetooth is not available' out.txt
           rm out.txt
           test -z "$(git -c safe.directory='*' status --porcelain)"   # running must not dirty the plugin folder
+
+      - name: The panel notices setup, in real Quickshell with Omarchy's components
+        run: |
+          unset XDG_CONFIG_HOME XDG_STATE_HOME
+          export XDG_RUNTIME_DIR=/tmp/runtime
+          git clone --quiet --depth 1 https://github.com/omacom/omarchy.git /tmp/omarchy
+          tests/first_run.sh /tmp/omarchy
